@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { SearchMode } from '#lib/components/search/defs.ts';
   import SidebarBox from '#lib/components/SidebarBox.svelte';
   import type { SectionEntry } from '#lib/store/variable.js';
   import filter from '#lib/util/filter.js';
@@ -10,7 +11,7 @@
 
   // filter
   let needle = $state('');
-  const hidden = $derived( filter( nav, { keyword: [ needle ] } ) );
+  const hidden = $derived( filter( nav, { keyword: [{ label: needle, fuzzy: false, type: SearchMode.keyword }] } ) );
 </script>
 
 
@@ -33,14 +34,18 @@
   </Li>
 {/snippet}
 
-<SidebarBox title="Categories">
-  <Input bind:value={needle} placeholder="Filter ..." />
+<SidebarBox title="Categories" classes="navBox flex flex-col px-0 w-full">
+  <div class="px-4">
+    <Input bind:value={needle} placeholder="Filter ..." />
+  </div>
 
-  <List class="list-[disclosure-closed] ml-5 mt-5">
-    {#each Object.values( nav.children ).sort( (a,b) => a.label.localeCompare( b.label )) as entry (entry.label)}
-      {#if !hidden.has( entry ) }
-        {@render navItem( entry ) }
-      {/if}
-    {/each}
-  </List>
+  <div class="mt-5 max-h-full overflow-y-auto overflow-x-hidden scrollbar-gutter-both px-1">
+    <List class="list-[disclosure-closed]">
+      {#each Object.values( nav.children ).sort( (a,b) => a.label.localeCompare( b.label )) as entry (entry.label)}
+        {#if !hidden.has( entry ) }
+          {@render navItem( entry ) }
+        {/if}
+      {/each}
+    </List>
+  </div>
 </SidebarBox>

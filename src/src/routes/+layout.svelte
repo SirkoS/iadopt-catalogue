@@ -84,11 +84,8 @@
     :global( aside ), :global( nav ) {
       position: sticky;
       top: 0;
-    }
-
-    :global(nav) {
       display: flex;
-      max-height: calc( 100vh - 240px );
+      max-height: calc( 100vh - 200px );
       overflow: hidden;
     }
 
@@ -114,7 +111,7 @@
       max-width: 450px;
     }
     :global(nav) {
-      margin-left: auto;
+      margin-left: calc(100% - 400px);
       max-width: 400px;
     }
 

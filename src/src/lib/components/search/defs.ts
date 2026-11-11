@@ -16,6 +16,7 @@ export const SearchModeClasses = [ 'keyword', 'property', 'ooi', 'matrix', 'cont
 
 // entry for filter
 export type SearchOption = {
-  type: SearchMode,
-  label: string,
+  type:   SearchMode,
+  label:  string,
+  fuzzy:  boolean,
 };

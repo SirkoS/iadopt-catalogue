@@ -4,6 +4,7 @@
   import filter from '#lib/util/filter.js';
   import { Input, Li, List } from 'flowbite-svelte';
   import { resolve } from '$app/paths';
+  import { SearchMode } from '#lib/components/search/defs.ts';
 
 
   let {
@@ -18,16 +19,16 @@
 
   // filter
   let needle = $state('');
-  const hidden = $derived( filter( items, { keyword: [ needle ] } ) );
+  const hidden = $derived( filter( items, { keyword: [{ label: needle, fuzzy: false, type: SearchMode.keyword }] } ) );
 </script>
 
 
-<SidebarBox title="Variables" classes="navBox flex flex-col pr-0">
-  <div class="pr-4">
+<SidebarBox title="Variables" classes="navBox flex flex-col px-0">
+  <div class="px-4">
     <Input bind:value={needle} placeholder="Filter ..."/>
   </div>
 
-  <div class="mt-5 max-h-full overflow-y-auto overflow-x-hidden p-4">
+  <div class="mt-5 max-h-full overflow-y-auto overflow-x-hidden scrollbar-gutter-both px-1">
     <List class="list-[disclosure-closed] ml-5 list-outside catList">
       {#each Object.values( items.children ).sort( (a,b) => a.label.localeCompare( b.label )) as entry (entry.label)}
         {#if !hidden.has( entry ) }

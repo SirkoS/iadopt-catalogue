@@ -39,6 +39,7 @@
     filters.add({
       type:   mode,
       label:  needle.trim(),
+      fuzzy:  true,
     });
     needle = '';
   };

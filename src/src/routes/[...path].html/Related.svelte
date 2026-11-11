@@ -15,7 +15,7 @@
   const renderParam = $state({
     ooi:      { title: 'Object of Interest',    type: SearchMode.ooi,       expanded: false, },
     matrix:   { title: 'Matrix',                type: SearchMode.matrix,    expanded: false, },
-    context:  { title: 'Context Objectt',       type: SearchMode.context,   expanded: false, },
+    context:  { title: 'Context Object',        type: SearchMode.context,   expanded: false, },
     property: { title: 'Property',              type: SearchMode.property,  expanded: false, },
     statmod:  { title: 'Statistical Modifier',  type: SearchMode.statMod,   expanded: false, },
   });
@@ -33,7 +33,6 @@
   {#if vars.length}
     <div class="mb-2">
       <div class="px-3 py-1
-        cursor-pointer
         text-sm font-semibold text-center text-nowrap rounded-lg w-full
         text-black
         iadopt bg {SearchModeClasses[ param.type ]}
@@ -48,7 +47,7 @@
 
       {#if vars.length > SHOWN_VARIABLES_REDUCED}
         <Button size="xs" outline color="dark"
-                class="ml-5 px-5 py-1"
+                class="ml-5 px-5 py-1 ring-transparent!"
                 onclick={() => param.expanded = !param.expanded}>
           {#if param.expanded}
             show less
@@ -64,13 +63,15 @@
 
 
 {#if hasRelated}
-  <SidebarBox title="Related Variables" classes="navBox w-full flex flex-col">
+  <SidebarBox title="Related Variables" classes="navBox w-full flex flex-col px-0">
 
-    {@render renderVariables( renderParam.ooi,      data.ooi )}
-    {@render renderVariables( renderParam.matrix,   data.matrix )}
-    {@render renderVariables( renderParam.context,  data.context )}
-    {@render renderVariables( renderParam.property, data.property )}
-    {@render renderVariables( renderParam.statmod,  data.statmod )}
+    <div class="max-h-full overflow-y-auto overflow-x-hidden box-border scrollbar-gutter-both px-1">
+      {@render renderVariables( renderParam.ooi,      data.ooi )}
+      {@render renderVariables( renderParam.property, data.property )}
+      {@render renderVariables( renderParam.matrix,   data.matrix )}
+      {@render renderVariables( renderParam.context,  data.context )}
+      {@render renderVariables( renderParam.statmod,  data.statmod )}
+    </div>
 
   </SidebarBox>
 {/if}

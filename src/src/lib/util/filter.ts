@@ -1,12 +1,13 @@
+import type { SearchOption } from '#lib/components/search/defs.ts';
 import type { SearchData, SectionEntry, VariableList } from '#lib/store/variable.js';
 
 export type FilterOption = {
-  keyword:   string[],
-  property?: string[],
-  ooi?:      string[],
-  matrix?:   string[],
-  context?:  string[],
-  statmod?:  string[],
+  keyword:   SearchOption[],
+  property?: SearchOption[],
+  ooi?:      SearchOption[],
+  matrix?:   SearchOption[],
+  context?:  SearchOption[],
+  statmod?:  SearchOption[],
 }
 
 /**
@@ -17,12 +18,12 @@ export default function filter( item: SectionEntry, needles: FilterOption, searc
   // normalize input
   const search : FilterOption = {
     // search params
-    keyword:  needles.keyword?.map( (l) => l.toLocaleLowerCase() ),
-    property: needles.property?.map( (l) => l.toLocaleLowerCase() ),
-    ooi:      needles.ooi?.map( (l) => l.toLocaleLowerCase() ),
-    matrix:   needles.matrix?.map( (l) => l.toLocaleLowerCase() ),
-    context:  needles.context?.map( (l) => l.toLocaleLowerCase() ),
-    statmod:  needles.statmod?.map( (l) => l.toLocaleLowerCase() ),
+    keyword:  needles.keyword ?.map( (el) => ({ ...el, label: el?.label?.toLocaleLowerCase() }) ),
+    property: needles.property?.map( (el) => ({ ...el, label: el?.label?.toLocaleLowerCase() }) ),
+    ooi:      needles.ooi     ?.map( (el) => ({ ...el, label: el?.label?.toLocaleLowerCase() }) ),
+    matrix:   needles.matrix  ?.map( (el) => ({ ...el, label: el?.label?.toLocaleLowerCase() }) ),
+    context:  needles.context ?.map( (el) => ({ ...el, label: el?.label?.toLocaleLowerCase() }) ),
+    statmod:  needles.statmod ?.map( (el) => ({ ...el, label: el?.label?.toLocaleLowerCase() }) ),
   };
 
   // identify matching variables for everything but keywords
@@ -36,12 +37,12 @@ export default function filter( item: SectionEntry, needles: FilterOption, searc
       // target only set filters
       .filter( ([, val]) => val && val.length )
       // collect variables per component
-      .flatMap( ([ key, val]) =>  val.map( (v) => {
+      .flatMap( ([ key, val ]) => val.map( (v) => {
 
         // get labels from corresponding index
         return Object.keys( searchData[ key as keyof SearchData ] )
           // filter matching ones
-          .filter( (k) => k.includes( v ))
+          .filter( (k) => v.fuzzy ? k.includes( v.label ) : (k == v.label))
           // and return all matching variables
           .map( (k) => searchData[ key as keyof SearchData ][ k ] )
           // combine for this single search needle via "OR"
@@ -73,6 +74,7 @@ export default function filter( item: SectionEntry, needles: FilterOption, searc
 
   // traverse list to hide entries
   return recFilter( item, needles.keyword, varFilter );
+
 }
 
 
@@ -80,14 +82,14 @@ export default function filter( item: SectionEntry, needles: FilterOption, searc
 /**
  * traverse the item list to hide parts of it
  */
-function recFilter( item: SectionEntry, keywords: string[], varFilter: Set<string> | undefined ) {
+function recFilter( item: SectionEntry, keywords: SearchOption[], varFilter: Set<string> | undefined ) {
 
   // collect hidden items
   let result = new Set<SectionEntry | VariableList>();
 
   // check node itself
   // if this hits, all children remain visible
-  if( keywords?.some( (k) => item.label?.toLocaleLowerCase().includes( k ) ) ) {
+  if( keywords?.some( (k) => item.label?.toLocaleLowerCase().includes( k.label ) ) ) {
     return result;
   }
 
@@ -108,9 +110,9 @@ function recFilter( item: SectionEntry, keywords: string[], varFilter: Set<strin
           // there are keywords
           keywords
           // check in title
-          && !keywords?.some( (k) => variableLabel.includes( k ) )
+          && !keywords?.some( (k) => variableLabel.includes( k.label ) )
           // check in description
-          && !keywords?.some( (k) => variableDesc.includes( k ) )
+          && !keywords?.some( (k) => variableDesc.includes( k.label ) )
         )
         || (
           // needs to be in variable list if defined

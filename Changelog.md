@@ -2,6 +2,14 @@
 
 ## unreleased
 
+### Features
+
+* added faceted search for variable list
+
+### Bugfixes
+
+
+
 ## 1.0.0
 
 ### Features
@@ -20,6 +28,8 @@
 * cope with Variables that have no title - using local part of IRI if needed
 * fix issue with missing config file - properly using default config
 * fix local dev setup
+
+
 
 ## 0.1.0
 

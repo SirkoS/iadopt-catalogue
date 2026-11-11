@@ -7,6 +7,7 @@
   import { SearchModeClasses, type SearchOption } from '#lib/components/search/defs.ts';
   import filter, { type FilterOption } from '#lib/util/filter.ts';
   import { Alert, Hr } from 'flowbite-svelte';
+  import Facets from './Facets.svelte';
 
   let {
     data
@@ -17,14 +18,14 @@
     }
   } = $props();
 
-  // filterFilterOptionFilterOption
+  // filter
   const filters : SvelteSet<SearchOption> = new SvelteSet<SearchOption>();
   let hiddenItems = $derived.by( () => {
 
     // convert format
     const param = Array.from(filters).reduce( (all, el) => {
       all[ SearchModeClasses[el.type] as keyof FilterOption ] = all[ SearchModeClasses[el.type] as keyof FilterOption ] || [];
-      all[ SearchModeClasses[el.type] as keyof FilterOption ]!.push( el.label );
+      all[ SearchModeClasses[el.type] as keyof FilterOption ]!.push( el );
       return all;
     }, {} as FilterOption );
 
@@ -32,6 +33,16 @@
     return filter( data.variables, param, data.searchData );
 
   });
+
+  // faceted search
+  const onFacetSelect = (facet: SearchOption) => {
+    const existing = filters.values().find( (el) => (el.type == facet.type) && (el.label == facet.label) && !el.fuzzy );
+    if( existing ) {
+      filters.delete( existing );
+    } else {
+      filters.add( facet );
+    }
+  };
 
   type Labeled = { label: string };
   const sortByLabel = (a: Labeled, b: Labeled) => a.label.localeCompare( b.label );
@@ -86,3 +97,8 @@
     </div>
   {/if}
 </main>
+
+
+<aside>
+  <Facets data={data.searchData} onSelect={onFacetSelect} />
+</aside>
