@@ -85,7 +85,7 @@
       position: sticky;
       top: 0;
       display: flex;
-      max-height: calc( 100vh - 200px );
+      max-height: calc( 100vh - 180px );
       overflow: hidden;
     }
 
