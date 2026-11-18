@@ -8,7 +8,7 @@
 
 ### Bugfixes
 
-
+* fixed missing labels/descriptions leading to errors during filtering
 
 ## 1.0.0
 

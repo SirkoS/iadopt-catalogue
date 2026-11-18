@@ -103,8 +103,8 @@ function recFilter( item: SectionEntry, keywords: SearchOption[], varFilter: Set
   if( item.variables?.length ) {
     for( const variable of item.variables ) {
 
-      const variableLabel = variable.label?.toLocaleLowerCase();
-      const variableDesc  = variable.comment?.toLocaleLowerCase();
+      const variableLabel = variable.label?.toLocaleLowerCase() || '';
+      const variableDesc  = variable.comment?.toLocaleLowerCase() || '';
       if(
         (
           // there are keywords

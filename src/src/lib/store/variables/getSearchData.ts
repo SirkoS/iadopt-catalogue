@@ -51,8 +51,10 @@ export async function getSearchData() {
     // add to collection
     for( const entity of entities ) {
       const usedLabel = (entity.getLabel() || '').toLocaleLowerCase();
-      target[ usedLabel ] = target[ usedLabel ] || [];
-      target[ usedLabel ].push( harmonizePath( path ) ); // use canonical web paths
+      if( usedLabel ) {
+        target[ usedLabel ] = target[ usedLabel ] || [];
+        target[ usedLabel ].push( harmonizePath( path ) ); // use canonical web paths
+      }
     }
 
   }
