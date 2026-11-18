@@ -13,7 +13,6 @@ let VARIABLE_LIST :  SectionEntry | undefined = undefined;
 export type VariableList = {
   label:    string,
   path:     string,
-  section:  string,
   comment:  string,
 }
 export type SectionEntry = {
@@ -69,11 +68,10 @@ export async function getVariables() : Promise< SectionEntry > {
       label:    variable.getLabel() ?? variable.getShortIri(),
       comment:  variable.getComment(),
       path:     harmonizePath( rawFilePath ),  // use canonical web paths
-      section:  Path.dirname( rawFilePath ),
     };
 
     // add to tree
-    const sections = entry.section.split( Path.sep );
+    const sections = Path.dirname( rawFilePath ).split( Path.sep );
     const path = [];
     let runner : SectionEntry = result;
     for( const section of sections ) {
