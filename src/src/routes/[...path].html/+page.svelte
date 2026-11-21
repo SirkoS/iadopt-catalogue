@@ -4,7 +4,10 @@
   import { asset, resolve } from '$app/paths';
   import parse from '#lib/util/model/parseJSONLD.js';
   import DetailsNav from './DetailsNav.svelte';
-  import Related from './Related.svelte';
+  import Facets from '#lib/components/Facets.svelte';
+  import { type LabeledVariable } from '#lib/store/variables/getVariable.js';
+  import { goto } from '$app/navigation';
+  import { type SelectedContent } from '#lib/components/Facets.js';
 
   let { data } = $props();
   const variable = $derived( parse( data.variable ) );
@@ -143,9 +146,20 @@
 </main>
 
 <aside>
-  <Related data={data.related} />
+  <Facets
+    title="Related Variables"
+    doRender={(el: LabeledVariable) => el.label}
+    onNavigate={(item: SelectedContent<LabeledVariable>) => `/${item.item.path}.html`}
+    data={data.related}
+  >
+    {#snippet empty()}
+      <div class="text-center italic">No related Variables found.</div>
+    {/snippet}
+  </Facets>
 </aside>
-
+<!--
+`/${item.item.path}.html`
+-->
 <style>
 dt {
   font-weight: bold;

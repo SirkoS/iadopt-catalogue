@@ -7,7 +7,8 @@
   import { SearchModeClasses, type SearchOption } from '#lib/components/search/defs.ts';
   import filter, { type FilterOption } from '#lib/util/filter.ts';
   import { Alert, Hr } from 'flowbite-svelte';
-  import Facets from './Facets.svelte';
+  import Facets from '#lib/components/Facets.svelte';
+  import type { SelectedContent } from '#lib/components/Facets.js';
 
   let {
     data
@@ -34,13 +35,22 @@
 
   });
 
+  // prepare data for facets
+  const facetData = $derived({
+    ooi:      Object.keys( data.searchData.ooi ),
+    matrix:   Object.keys( data.searchData.matrix ),
+    context:  Object.keys( data.searchData.context ),
+    property: Object.keys( data.searchData.property ),
+    statmod:  Object.keys( data.searchData.statmod ),
+  });
+
   // faceted search
-  const onFacetSelect = (facet: SearchOption) => {
-    const existing = filters.values().find( (el) => (el.type == facet.type) && (el.label == facet.label) && !el.fuzzy );
+  const onFacetSelect = (facet: SelectedContent<string>) => {
+    const existing = filters.values().find( (el) => (el.type == facet.type) && (el.label == facet.item) );
     if( existing ) {
       filters.delete( existing );
     } else {
-      filters.add( facet );
+      filters.add({ type: facet.type, label: facet.item, fuzzy: false });
     }
   };
 
@@ -100,5 +110,5 @@
 
 
 <aside>
-  <Facets data={data.searchData} onSelect={onFacetSelect} />
+  <Facets title="Filter" data={facetData} onSelect={onFacetSelect} />
 </aside>
