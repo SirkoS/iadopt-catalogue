@@ -6,7 +6,6 @@
   import DetailsNav from './DetailsNav.svelte';
   import Facets from '#lib/components/Facets.svelte';
   import { type LabeledVariable } from '#lib/store/variables/getVariable.js';
-  import { goto } from '$app/navigation';
   import { type SelectedContent } from '#lib/components/Facets.js';
 
   let { data } = $props();
@@ -21,7 +20,7 @@
   {#if entity}
     <dd>
       {#if entity.getIri()}
-        <a href={entity.getIri()}>{entity.getLabel( false )}</a>
+        <a href={entity.getIri()} target="_blank" rel="external">{entity.getLabel( false )}</a>
       {:else}
         {entity.getLabel() ?? entity.getShortIri()}
       {/if}
@@ -41,7 +40,7 @@
                 {#if constraint.isBlank()}
                   {constraint.getLabel()}
                 {:else}
-                  <a href={constraint.getIri()}>{constraint.getLabel()}</a>
+                  <a href={constraint.getIri()} target="_blank" rel="external">{constraint.getLabel()}</a>
                 {/if}
                 {#if constraint.getComment()}
                   <p class="description">{constraint.getComment()}</p>
@@ -51,12 +50,11 @@
           </ul>
         </div>
       {/if}
-
       {#if entity.getComponentCount() > 0}
         {#each Object.entries( entity.getComponents() ) as [key, components] (key)}
           <dl>
             <dt class="subheading">{key}</dt>
-            {#each components as component (component.getIri())}
+            {#each components as component, i (i)}
               {@render subsection( component )}
             {/each}
           </dl>
