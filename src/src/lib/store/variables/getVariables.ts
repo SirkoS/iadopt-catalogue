@@ -43,7 +43,7 @@ export async function getVariables() : Promise< SectionEntry > {
   };
 
   // scan for RDF files
-  for await(const rawFilePath of Fs.glob( '**/*.ttl', { cwd: PATH_ROOT } ) ) {
+  for await(const rawFilePath of Fs.glob( '**/*.{nq,ttl,trig}', { cwd: PATH_ROOT } ) ) {
 
     // skip templates
     if( rawFilePath.includes( 'template' ) ) {

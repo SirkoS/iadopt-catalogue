@@ -5,6 +5,7 @@
 ### Features
 
 * added faceted search for variable list
+* support N-Quads and TriG
 
 ### Bugfixes
 

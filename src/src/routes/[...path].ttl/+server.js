@@ -1,6 +1,6 @@
 import { getRaw } from '#lib/store/variable.js';
 
-export const prerender = true;
+export const prerender = 'auto';
 
 
 /** @type {import('./$types').RequestHandler} */
