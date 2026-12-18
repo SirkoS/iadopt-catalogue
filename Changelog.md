@@ -11,6 +11,7 @@
 
 * fixed missing labels/descriptions leading to errors during filtering
 * fixed missing IRIs for components leading to detail view crashing
+* fixed encoding when calling remote iadopt-vis
 
 ## 1.0.0
 

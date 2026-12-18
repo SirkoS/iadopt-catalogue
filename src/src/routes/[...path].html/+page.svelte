@@ -10,6 +10,13 @@
 
   let { data } = $props();
   const variable = $derived( parse( data.variable ) );
+
+  // create remote URL
+  const remoteURL = $derived.by( () => {
+    const url = new URL( 'https://sirkos.github.io/iadopt-vis/remote.html' );
+    url.searchParams.set( 'jsonld', JSON.stringify( data.variable ) );
+    return url.toString();
+  })
 </script>
 
 <nav>
@@ -124,7 +131,7 @@
       <iframe
         class="w-full dark:bg-gray-200 rounded-lg"
         title="Visualization of the Variable"
-        src="https://sirkos.github.io/iadopt-vis/remote.html?jsonld={encodeURIComponent( JSON.stringify( data.variable ) )}"
+        src={remoteURL}
       ></iframe>
       <script>
         function updateVisSize( ev ) {
@@ -135,7 +142,7 @@
         // remove the listener
         window.removeEventListener( 'message', updateVisSize );
         }
-        window.addEventListener( 'message', updateVisSize );
+        window.addEventListener( 'message', updateVisSize );;;;;;;;;;;
       </script>
 
     </div>
