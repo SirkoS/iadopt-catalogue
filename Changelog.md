@@ -8,6 +8,7 @@
 * support N-Quads and TriG
   * active extensions configurable from via `.iadopt-catalogue.yml`
 * link Variable-IRIs from details page
+* allow to configure some settings for visualization (mode, order)
 
 ### Bugfixes
 

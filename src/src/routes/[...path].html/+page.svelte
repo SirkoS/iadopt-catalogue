@@ -15,8 +15,15 @@
   const remoteURL = $derived.by( () => {
     const url = new URL( 'https://sirkos.github.io/iadopt-vis/remote.html' );
     url.searchParams.set( 'jsonld', JSON.stringify( data.variable ) );
+    if( data.settings.vis.mode ) {
+      url.searchParams.set( 'mode', data.settings.vis.mode );
+    }
+    if( data.settings.vis.order ) {
+      console.log( data.settings.vis.order );
+      url.searchParams.set( 'order', data.settings.vis.order );
+    }
     return url.toString();
-  })
+  });
 </script>
 
 <nav>

@@ -69,6 +69,16 @@ Recognized settings are:
 * `subtitle`  &hellip; subtitle of the page; directly below main title
 * `footer`    &hellip; footer text, e.g., containing copyright notice
 * `formats`   &hellip; considered formats; subset of `ttl`, `trig`, and `nq`
+* `vis`       &hellip; configure visualization
+  * `mode`      &hellip; switch between rendering modes
+    * `hor`     &hellip; horizontal layout (default)
+    * `ver`     &hellip; vertical layout
+  * `order`     &hellip; ordering of components; default is `POMSC`; accepts any ordered string containing
+    * `P` &hellip; Property
+    * `O` &hellip; Object of Interest
+    * `M` &hellip; Matrix
+    * `S` &hellip; Statistical Modifier
+    * `C` &hellip; Context Object
 
 
 

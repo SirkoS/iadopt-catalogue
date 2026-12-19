@@ -12,6 +12,13 @@ export type SettingsType = {
   footer: string;
   /** supported formats */
   formats: ('ttl' | 'trig' | 'nq')[];
+  /** visualization settings */
+  vis: {
+    /** mode of rendering */
+    mode: ('hor' | 'ver'),
+    /** order of components */
+    order: 'pomsc',
+  }
 }
 
 // memoization and default settings
@@ -21,6 +28,10 @@ let SETTINGS : SettingsType = {
   footer:   '&copy; 2026 I-ADOPT. All rights reserved.',
 
   formats:  [ 'ttl', 'trig', 'nq' ],
+  vis: {
+    mode: 'hor',
+    order: 'pomsc',
+  }
 };
 let SETTINGS_LOADED = false;
 
@@ -51,6 +62,10 @@ export async function getSettings() {
     SETTINGS = {
       ... SETTINGS,
       ... loadedSettings,
+      vis: {
+        ... SETTINGS.vis,
+        ... loadedSettings?.vis
+      },
 
       // prevent some injections
       formats: loadedSettings?.formats?.filter( (f: string) => SETTINGS.formats.includes( f ) ) || SETTINGS.formats,
