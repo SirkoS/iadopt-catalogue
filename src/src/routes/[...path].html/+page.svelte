@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Card } from 'flowbite-svelte';
-  import { Entity } from '#lib/util/model/models.js';
+  import { Concept, Entity } from '#lib/util/model/models.js';
   import { asset, resolve } from '$app/paths';
   import parse from '#lib/util/model/parseJSONLD.js';
   import DetailsNav from './DetailsNav.svelte';
@@ -23,14 +23,19 @@
   <DetailsNav selected={data.path} items={data.variableList} showVariables={true} />
 </nav>
 
+{#snippet labelLink(entity: Concept)}
+  {@const iri = entity.getIri()}
+  {#if iri && !iri.includes( 'example.org')}
+    <a href={iri} target="_blank" rel="external">{entity.getLabel( false )}</a>
+  {:else}
+    {entity.getLabel() ?? entity.getShortIri()}
+  {/if}
+{/snippet}
+
 {#snippet subsection(entity : Entity)}
   {#if entity}
     <dd>
-      {#if entity.getIri()}
-        <a href={entity.getIri()} target="_blank" rel="external">{entity.getLabel( false )}</a>
-      {:else}
-        {entity.getLabel() ?? entity.getShortIri()}
-      {/if}
+      {@render labelLink( variable.getProperty() ) }
 
       {#if entity.getComment()}
         <p class="desc">
@@ -76,7 +81,9 @@
 <main class="flex flex-col items-center">
 
   <Card class="p-2 sm:p-4 md:p-6 mb-5 max-w-5xl flex flex-col items-center">
-    <h2 class="text-2xl font-bold tracking-tight">{variable.getLabel(false)}</h2>
+    <h2 class="text-2xl font-bold tracking-tight">
+      {@render labelLink( variable ) }
+    </h2>
 
     <div class="mt-2 mb-5 text-center flex flex-row gap-5 justify-center">
       {#if data.issue}
@@ -142,7 +149,7 @@
         // remove the listener
         window.removeEventListener( 'message', updateVisSize );
         }
-        window.addEventListener( 'message', updateVisSize );;;;;;;;;;;
+        window.addEventListener( 'message', updateVisSize );;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
       </script>
 
     </div>

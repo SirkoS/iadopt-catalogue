@@ -6,6 +6,7 @@
 
 * added faceted search for variable list
 * support N-Quads and TriG
+* link Variable-IRIs from details page
 
 ### Bugfixes
 
