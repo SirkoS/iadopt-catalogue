@@ -10,13 +10,17 @@ export type SettingsType = {
   subtitle: string;
   /** footer */
   footer: string;
+  /** supported formats */
+  formats: ('ttl' | 'trig' | 'nq')[];
 }
 
 // memoization and default settings
 let SETTINGS : SettingsType = {
   title:    'IAdopt Catalogue',
   subtitle: 'Collection of IAdopt Variables',
-  footer:   '&copy; 2026 I-ADOPT. All rights reserved.'
+  footer:   '&copy; 2026 I-ADOPT. All rights reserved.',
+
+  formats:  [ 'ttl', 'trig', 'nq' ],
 };
 let SETTINGS_LOADED = false;
 
@@ -47,6 +51,10 @@ export async function getSettings() {
     SETTINGS = {
       ... SETTINGS,
       ... loadedSettings,
+
+      // prevent some injections
+      formats: loadedSettings?.formats?.filter( (f: string) => SETTINGS.formats.includes( f ) ) || SETTINGS.formats,
+
     };
     SETTINGS_LOADED = true;
 

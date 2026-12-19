@@ -68,6 +68,7 @@ Recognized settings are:
 * `title`     &hellip; main title of the page
 * `subtitle`  &hellip; subtitle of the page; directly below main title
 * `footer`    &hellip; footer text, e.g., containing copyright notice
+* `formats`   &hellip; considered formats; subset of `ttl`, `trig`, and `nq`
 
 
 

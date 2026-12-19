@@ -1,6 +1,6 @@
 import { promises as Fs } from 'node:fs';
 import Path from 'node:path';
-import { PATH_ROOT } from '../settings';
+import { getSettings, PATH_ROOT } from '../settings';
 import { getPlainVariable } from './getVariable';
 import { harmonizePath } from './harmonizePath';
 
@@ -43,7 +43,11 @@ export async function getVariables() : Promise< SectionEntry > {
   };
 
   // scan for RDF files
-  for await(const rawFilePath of Fs.glob( '**/*.{nq,ttl,trig}', { cwd: PATH_ROOT } ) ) {
+  const formats = (await getSettings()).formats;
+  const glob = formats.length > 1
+    ? `**/*.{${formats}}`
+    : `**/*.${formats[0]}`;
+  for await(const rawFilePath of Fs.glob( glob, { cwd: PATH_ROOT } ) ) {
 
     // skip templates
     if( rawFilePath.includes( 'template' ) ) {

@@ -6,6 +6,7 @@
 
 * added faceted search for variable list
 * support N-Quads and TriG
+  * active extensions configurable from via `.iadopt-catalogue.yml`
 * link Variable-IRIs from details page
 
 ### Bugfixes
