@@ -4,6 +4,12 @@
 
 ### Features
 
+### Bugfixes
+
+## 1.1.0
+
+### Features
+
 * added faceted search for variable list
 * support N-Quads and TriG
   * active extensions configurable from via `.iadopt-catalogue.yml`
