@@ -1,4 +1,4 @@
-import { QueryEngine } from '@comunica/query-sparql-rdfjs';
+import { QueryEngine } from '@comunica/query-sparql-rdfjs-lite';
 import { Constraint, Entity, Property, VALID_SYSTEM_PROPERTIES, Variable } from './model/models.js';
 import { parseRDF } from './parse.js';
 

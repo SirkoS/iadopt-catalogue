@@ -10,7 +10,9 @@ RUN ln -s /opt/pnpm/pnpm /usr/local/bin/pnpm
 COPY src/pnpm-lock.yaml /home/iadopt-catalogue/
 COPY src/pnpm-workspace.yaml /home/iadopt-catalogue/
 COPY src/package.json /home/iadopt-catalogue/
-RUN cd /home/iadopt-catalogue/ && pnpm i
+RUN cd /home/iadopt-catalogue/ && \
+    pnpm i --frozen-lockfile && \
+    pnpm cache delete
 
 # add remaining code
 COPY src /home/iadopt-catalogue/

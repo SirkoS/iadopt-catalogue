@@ -13,7 +13,7 @@
 		"lint": "eslint ."
 	},
 	"devDependencies": {
-		"@comunica/query-sparql-rdfjs": "^5.4.1",
+		"@comunica/query-sparql-rdfjs-lite": "^5.4.1",
 		"@eslint/compat": "^2.1.1",
 		"@eslint/js": "^10.0.1",
 		"@sveltejs/adapter-static": "^4.0.0",
